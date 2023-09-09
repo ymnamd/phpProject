@@ -1,0 +1,55 @@
+<?php
+// Activate the session
+//session_start();
+
+include("connection.php");
+include("projects.php");
+global $proj_id;
+global $dbh;
+if (isset($_GET['project'])) {
+    $project = $_GET['project'];
+};
+var_dump($project);
+$stmt = $dbh->prepare("SELECT * FROM `project` WHERE `id` = $project");
+$stmt->execute();
+?>
+<html lang="en_AU">
+<head>
+    <title>Projects</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        table, td, th{
+            border: black 1px solid;
+        }
+    </style>
+
+</head>
+<body>
+<h1>Projects Details</h1>
+<table>
+    <tr>
+        <th>Project ID</th>
+        <th>Project Name</th>
+        <th>Semester and Year</th>
+        <th>Project Description and Proposal</th>
+        <th>What is working for you?</th>
+        <th>What is not working for you?</th>
+    </tr>
+    <?php while ($row = $stmt->fetch()): ?>
+        <tr>
+            <td><?php echo $row[0]; ?></td>
+            <td><?php echo $row[1]; ?></td>
+            <td><?php echo $row[2]; ?></td>
+            <td><?php echo $row[3]; ?></td>
+            <td><?php echo $row[4]; ?></td>
+            <td><?php echo $row[5]; ?></td>
+            <?php $raw = $row; ?>
+        </tr>
+    <?php
+    endwhile;
+    $stmt->closeCursor();
+    ?>
+
+</table>
+</body>
+</html>
