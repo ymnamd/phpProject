@@ -3,7 +3,15 @@
 <head>
     <title>Add Project Page</title>
 </head>
-<body style="background-color: wheat">
+<body>
+<div class="topnav">
+    <a class="active" href="index.php">Home</a>
+    <a href="projects.php">Projects</a>
+    <a href="clients.phpt">Clients</a>
+    <a href="organisations.php">Organisations</a>
+    <a href="users.php">Users</a>
+    <a href="contact.php">Contact Us</a>
+</div><br>
 
 <?php
 include("connection.php");
@@ -20,7 +28,7 @@ if (empty($_POST["project_name"]) || empty($_POST["project_sem_year"]) || empty(
         <label for="project-description">Description:</label> <input type="text" id="project_description" name="project_description"> <br/>
         <label for="project-working">What is working for you?</label> <input type="text" id="project_working" name="project_working"> <br/>
         <label for="project-not-working">What is not working for you?</label> <input type="text" id="project_not_working" name="project_not_working"> <br/>
-        <label for="client-id">Client ID:</label> <input type="text" id="client_id" name="client_id"> <br/>
+        <label for="client-id">Client ID:</label> <input type="number" id="client_id" name="client_id"> <br/>
         <br>
         <input type="Submit" Value="Add Project">
         <input type="Reset" Value="Clear Form Fields">

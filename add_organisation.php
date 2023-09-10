@@ -3,35 +3,41 @@
 <head>
     <title>Add Organisation Page</title>
 </head>
-<body style="background-color: wheat">
+<body>
+<div class="topnav">
+    <a class="active" href="index.php">Home</a>
+    <a href="projects.php">Projects</a>
+    <a href="clients.phpt">Clients</a>
+    <a href="organisations.php">Organisations</a>
+    <a href="users.php">Users</a>
+    <a href="contact.php">Contact Us</a>
+</div><br>
 
 <?php
 include("connection.php");
 global $dbh;
 //var_dump($_POST);
 
-if (empty($_POST["client_fname"]) || empty($_POST["client_surname"]) || empty($_POST["client_email"]) ||
-    empty($_POST["client_address"]) || empty($_POST["client_phone"]) || empty($_POST["client_suburb"]) ||
-    empty($_POST["client_recruit_channel"])): ?>
+if (empty($_POST["organisation_name"]) || empty($_POST["organisation_website"]) || empty($_POST["organisation_description"]) ||
+    empty($_POST["organisation_technology"]) || empty($_POST["organisation_industry"]) || empty($_POST["organisation_services"])):?>
     <form method="post">
-        Please type your client details in the fields below. <br>
+        Please type your organisation details in the fields below. <br>
         <br/>
-        <label for="client-fname">First Name:</label> <input type="text" id="client_fname" name="client_fname"> <br/>
-        <label for="client-surname">Semester and Year:</label> <input type="text" id="client_surname" name="client_surname"> <br/>
-        <label for="client-email">Description:</label> <input type="text" id="client_email" name="client_email"> <br/>
-        <label for="client-address">What is working for you?</label> <input type="text" id="client_address" name="client_address"> <br/>
-        <label for="client-phone">What is not working for you?</label> <input type="text" id="client_phone" name="client_phone"> <br/>
-        <label for="client-suburb">Client ID:</label> <input type="text" id="client_suburb" name="client_suburb"> <br/>
-        <label for="client-recruit-channel">Client ID:</label> <input type="text" id="client_recruit_channel" name="client_recruit_channel"> <br/>
+        <label for="organisation-name">Organisation Name:</label> <input type="text" id="organisation_name" name="organisation_name"> <br/>
+        <label for="organisation-website">Website:</label> <input type="url" id="organisation_website" name="organisation_website"> <br/>
+        <label for="organisation-description">Description:</label> <input type="text" id="organisation_description" name="organisation_description"> <br/>
+        <label for="organisation-technology">Technology Currently Used:</label> <input type="text" id="organisation_technology" name="organisation_technology"> <br/>
+        <label for="organisation-industry">Industry:</label> <input type="text" id="organisation_industry" name="organisation_industry"> <br/>
+        <label for="organisation-services">Services:</label> <input type="text" id="organisation_services" name="organisation_services"> <br/>
         <br>
-        <input type="Submit" Value="Add Project">
+        <input type="Submit" Value="Add Organisation">
         <input type="Reset" Value="Clear Form Fields">
     </form><br>
 
 <?php else:
-    $query = "INSERT INTO `project` (`project_name`, `project_sem_year`, `project_description`, `project_working`, 
-                `project_not_working`, `client_id`) VALUES ('$_POST[project_name]', '$_POST[project_sem_year]', 
-                '$_POST[project_description]', '$_POST[project_working]', '$_POST[project_not_working]', '$_POST[client_id]')";
+    $query = "INSERT INTO `organisation` (`organisation_name`, `organisation_website`, `organisation_description`, `organisation_technology`, 
+                `organisation_industry`, `organisation_services`) VALUES ('$_POST[organisation_name]', '$_POST[organisation_website]', 
+                '$_POST[organisation_description]', '$_POST[organisation_technology]', '$_POST[organisation_industry]', '$_POST[organisation_services]')";
     $stmt = $dbh->prepare($query);
 
     try {
@@ -39,8 +45,8 @@ if (empty($_POST["client_fname"]) || empty($_POST["client_surname"]) || empty($_
         $stmt->execute();
 
         // If there's no error, the program should continue to work
-        echo "<h2>Your project has been added!</h2>";
-        echo "<a href='projects.php'>Go back to projects</a>";
+        echo "<h2>Your organisation has been added!</h2>";
+        echo "<a href='organisations.php'>Go back to organisations</a>";
     } catch (PDOException $e) {
         // Handle the exception when execution is failed
         $err = $stmt->errorInfo();

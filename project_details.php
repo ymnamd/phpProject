@@ -28,12 +28,13 @@ $stmt->execute();
 <h1>Projects Details</h1>
 <table>
     <tr>
-        <th>Project ID</th>
+        <th>ID</th>
         <th>Project Name</th>
         <th>Semester and Year</th>
-        <th>Project Description and Proposal</th>
-        <th>What is working for you?</th>
-        <th>What is not working for you?</th>
+        <th>Description and Proposal</th>
+        <th>What is working for you</th>
+        <th>What is not working for you</th>
+        <th>Client ID</th>
     </tr>
     <?php while ($row = $stmt->fetch()): ?>
         <tr>
@@ -43,6 +44,7 @@ $stmt->execute();
             <td><?php echo $row[3]; ?></td>
             <td><?php echo $row[4]; ?></td>
             <td><?php echo $row[5]; ?></td>
+            <td><?php echo $row[6]; ?></td>
             <?php $raw = $row; ?>
         </tr>
     <?php

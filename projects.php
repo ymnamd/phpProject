@@ -8,7 +8,15 @@
         }
     </style>
 </head>
-<body style="background-color: wheat">
+<body>
+<div class="topnav">
+    <a class="active" href="index.php">Home</a>
+    <a href="projects.php">Projects</a>
+    <a href="clients.phpt">Clients</a>
+    <a href="organisations.php">Organisations</a>
+    <a href="users.php">Users</a>
+    <a href="contact.php">Contact Us</a>
+</div>
 <?php
 //Connect to the database
 include("connection.php");
@@ -45,7 +53,7 @@ if (empty($_GET["id"])) {
         $stmt->execute();
 
         // If there's no error, the program should continue to work
-        echo "Project has been deleted! <br><br><br />";
+        echo "<br>Project has been deleted! <br><br><br />";
         echo "<a href='?'>Go back</a>";
     } catch (PDOException $e) {
         // Handle the exception when execution is failed
@@ -60,76 +68,3 @@ $stmt->closeCursor();
 </body>
 </html>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<?php
-////// Activate the session
-////session_start();
-//
-//include("connection.php");
-//global $dbh;
-//$stmt = $dbh->prepare("SELECT * FROM `project` ORDER BY `project_name`");
-//$stmt->execute();
-//?>
-<!--<html lang="en_AU">-->
-<!--<head>-->
-<!--    <title>Projects</title>-->
-<!--    <link rel="stylesheet" href="../styles.css">-->
-<!--    <style>-->
-<!--        table, td, th{-->
-<!--            border: black 1px solid;-->
-<!--        }-->
-<!--    </style>-->
-<!---->
-<!--</head>-->
-<!--<body>-->
-<!--<h1>Projects</h1>-->
-<!---->
-<!--<a href="add_project.php">Add Project</a><br>-->
-<!--<a href="delete_project.php">Delete Project</a>-->
-<!---->
-<!--<table>-->
-<!--    <tr>-->
-<!--        <th>Project Name</th>-->
-<!--        <th>Action</th>-->
-<!--    </tr>-->
-<!--    --><?php //while ($row = $stmt->fetch()): ?>
-<!--        <tr>-->
-<!--            --><?php //echo '<td><a href="project_details.php?project='.$row[0].'">'.$row[1].'</a></td>';?>
-<!--            --><?php //echo '<td><a href="project_details.php?project='.$row[0].'">Delete</a></td>';?>
-<!--            --><?php //$raw = $row; ?>
-<!--        </tr>-->
-<!--    --><?php
-//    endwhile;
-//    $stmt->closeCursor();
-//    $project=-1
-//    ?>
-<!--</table>-->
-<!---->
-<!--</body>-->
-<!--</html>-->
-<!---->

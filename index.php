@@ -14,8 +14,10 @@ global $dbh;
 <div class="topnav">
     <a class="active" href="index.php">Home</a>
     <a href="projects.php">Projects</a>
-    <a href="#contact">Contact</a>
-    <a href="#about">About</a>
+    <a href="clients.phpt">Clients</a>
+    <a href="organisations.php">Organisations</a>
+    <a href="users.php">Users</a>
+    <a href="contact.php">Contact Us</a>
 </div>
 <h1>Dashboard</h1>
 
