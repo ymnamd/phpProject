@@ -9,18 +9,27 @@
     </style>
 </head>
 <body>
+
+<?php
+session_start();
+//Connect to the database
+include("connection.php");
+global $dbh;
+
+if (!isset($_SESSION['user_id'])) {
+    echo "<h1>Please Login or Register first!</h1>";
+    echo "<a href='login.php'>Click here to login</a>";
+} else {?>
+
 <div class="topnav">
     <a class="active" href="index.php">Home</a>
     <a href="projects.php">Projects</a>
-    <a href="clients.phpt">Clients</a>
+    <a href="clients.php">Clients</a>
     <a href="organisations.php">Organisations</a>
     <a href="users.php">Users</a>
     <a href="contact.php">Contact Us</a>
 </div>
 <?php
-//Connect to the database
-include("connection.php");
-global $dbh;
 
 if (empty($_GET["id"])) {
     //When listing records in DB
@@ -78,7 +87,7 @@ if (empty($_GET["id"])) {
     }
 }
 
-$stmt->closeCursor();
+$stmt->closeCursor();}
 ?>
 </body>
 </html>

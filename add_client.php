@@ -6,8 +6,13 @@
 <body style="background-color: wheat">
 
 <?php
+session_start();
 include("connection.php");
 global $dbh;
+if (!isset($_SESSION['user_id'])) {
+    echo "<h1>Please Login or Register first!</h1>";
+    echo "<a href='login.php'>Click here to login</a>";
+} else {
 //var_dump($_POST);
 
 if (empty($_POST["client_fname"]) || empty($_POST["client_surname"]) || empty($_POST["client_email"]) ||
@@ -48,6 +53,6 @@ if (empty($_POST["client_fname"]) || empty($_POST["client_surname"]) || empty($_
         echo "Error is: <b>" . $err[2] . "</b>";
     }
     ?><br/>
-<?php endif; ?>
+<?php endif;} ?>
 </body>
 </html>

@@ -6,6 +6,10 @@ include("connection.php");
 include("projects.php");
 global $proj_id;
 global $dbh;
+if (!isset($_SESSION['user_id'])) {
+    echo "<h1>Please Login or Register first!</h1>";
+    echo "<a href='login.php'>Click here to login</a>";
+} else {
 if (isset($_GET['project'])) {
     $project = $_GET['project'];
 };
@@ -49,7 +53,7 @@ $stmt->execute();
         </tr>
     <?php
     endwhile;
-    $stmt->closeCursor();
+    $stmt->closeCursor();}
     ?>
 
 </table>

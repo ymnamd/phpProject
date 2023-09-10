@@ -4,6 +4,17 @@
     <title>Add Organisation Page</title>
 </head>
 <body>
+
+<?php
+session_start();
+include("connection.php");
+global $dbh;
+if (!isset($_SESSION['user_id'])) {
+    echo "<h1>Please Login or Register first!</h1>";
+    echo "<a href='login.php'>Click here to login</a>";
+} else {?>
+//var_dump($_POST);
+
 <div class="topnav">
     <a class="active" href="index.php">Home</a>
     <a href="projects.php">Projects</a>
@@ -12,11 +23,7 @@
     <a href="users.php">Users</a>
     <a href="contact.php">Contact Us</a>
 </div><br>
-
 <?php
-include("connection.php");
-global $dbh;
-//var_dump($_POST);
 
 if (empty($_POST["organisation_name"]) || empty($_POST["organisation_website"]) || empty($_POST["organisation_description"]) ||
     empty($_POST["organisation_technology"]) || empty($_POST["organisation_industry"]) || empty($_POST["organisation_services"])):?>
@@ -54,6 +61,6 @@ if (empty($_POST["organisation_name"]) || empty($_POST["organisation_website"]) 
         echo "Error is: <b>" . $err[2] . "</b>";
     }
     ?><br/>
-<?php endif; ?>
+<?php endif;} ?>
 </body>
 </html>

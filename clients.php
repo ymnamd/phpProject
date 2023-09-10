@@ -1,13 +1,3 @@
-<?php
-// Activate the session
-//session_start();
-
-include("connection.php");
-global $proj_id;
-global $dbh;
-$stmt = $dbh->prepare("SELECT * FROM `client`");
-$stmt->execute();
-?>
 <html lang="en_AU">
 <head>
     <title>Clients</title>
@@ -20,6 +10,35 @@ $stmt->execute();
 
 </head>
 <body>
+
+<?php
+// Activate the session
+session_start();
+
+include("connection.php");
+global $proj_id;
+global $dbh;
+
+if (!isset($_SESSION['user_id'])) {
+    echo "<h1>Please Login or Register first!</h1>";
+    echo "<a href='login.php'>Click here to login</a>";
+} else {?>
+
+<div class="topnav">
+    <a class="active" href="index.php">Home</a>
+    <a href="projects.php">Projects</a>
+    <a href="clients.php">Clients</a>
+    <a href="organisations.php">Organisations</a>
+    <a href="users.php">Users</a>
+    <a href="contact.php">Contact Us</a>
+</div>
+
+<?php
+
+$stmt = $dbh->prepare("SELECT * FROM `client`");
+$stmt->execute();
+?>
+
 <h1>Clients</h1>
 <table>
     <tr>
@@ -46,7 +65,7 @@ $stmt->execute();
         </tr>
     <?php
     endwhile;
-    $stmt->closeCursor();
+    $stmt->closeCursor();}
     ?>
 
 </table>

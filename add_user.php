@@ -4,6 +4,17 @@
     <title>Add User Page</title>
 </head>
 <body>
+
+<?php
+session_start();
+include("connection.php");
+global $dbh;
+//var_dump($_POST);
+if (!isset($_SESSION['user_id'])) {
+    echo "<h1>Please Login or Register first!</h1>";
+    echo "<a href='login.php'>Click here to login</a>";
+} else {?>
+
 <div class="topnav">
     <a class="active" href="index.php">Home</a>
     <a href="projects.php">Projects</a>
@@ -14,9 +25,6 @@
 </div><br>
 
 <?php
-include("connection.php");
-global $dbh;
-//var_dump($_POST);
 
 if (empty($_POST["user_username"]) || empty($_POST["user_fullname"]) || empty($_POST["user_email"]) ||
     empty($_POST["user_password"])):?>
@@ -52,6 +60,6 @@ if (empty($_POST["user_username"]) || empty($_POST["user_fullname"]) || empty($_
         echo "Error is: <b>" . $err[2] . "</b>";
     }
     ?><br/>
-<?php endif; ?>
+<?php endif; }?>
 </body>
 </html>

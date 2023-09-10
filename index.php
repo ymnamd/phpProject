@@ -4,6 +4,7 @@ session_start();
 
 include("connection.php");
 global $dbh;
+var_dump($_SESSION);
 ?>
 <html lang="en_AU">
 <head>
@@ -11,18 +12,21 @@ global $dbh;
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
+<?php
+if (!isset($_SESSION['user_id'])) {
+echo "<h1>Please Login or Register first!</h1>";
+echo "<a href='login.php'>Click here to login</a>";
+} else {?>
+
 <div class="topnav">
     <a class="active" href="index.php">Home</a>
     <a href="projects.php">Projects</a>
-    <a href="clients.phpt">Clients</a>
+    <a href="clients.php">Clients</a>
     <a href="organisations.php">Organisations</a>
     <a href="users.php">Users</a>
     <a href="contact.php">Contact Us</a>
 </div>
 <h1>Dashboard</h1>
-
-
-
 
 <?php
 if (isset($_GET['action']) && $_GET['action'] == 'logout') {
@@ -45,7 +49,8 @@ if (isset($_GET['action']) && $_GET['action'] == 'logout') {
         echo "<h1>Please Login or Register first!</h1>";
         echo "<a href='login.php'>Click here to login</a>";
     }
-}
+}}
 ?>
 </body>
 </html>
+
