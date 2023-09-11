@@ -1,3 +1,15 @@
+<html lang="en_AU">
+<head>
+    <title>Projects</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        table, td, th{
+            border: black 1px solid;
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+</head>
 <?php
 // Activate the session
 //session_start();
@@ -17,17 +29,6 @@ var_dump($project);
 $stmt = $dbh->prepare("SELECT * FROM `project` WHERE `id` = $project");
 $stmt->execute();
 ?>
-<html lang="en_AU">
-<head>
-    <title>Projects</title>
-    <link rel="stylesheet" href="../styles.css">
-    <style>
-        table, td, th{
-            border: black 1px solid;
-        }
-    </style>
-
-</head>
 <body>
 <h1>Projects Details</h1>
 <table>
