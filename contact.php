@@ -33,6 +33,7 @@ if (empty($_POST["contact_name"]) || empty($_POST["contact_email"]) || empty($_P
         <input type="Submit" Value="Send">
         <input type="Reset" Value="Clear Form Fields">
     </form><br>
+<a href="contact_form_fills.php">Click here to access contact form fills (Nathan)</a>
 
 <?php else:
 

@@ -24,7 +24,7 @@ if (!isset($_SESSION['user_id'])) {
 <div class="topnav">
     <a class="active" href="index.php">Home</a>
     <a href="projects.php">Projects</a>
-    <a href="clients.phpt">Clients</a>
+    <a href="clients.php">Clients</a>
     <a href="organisations.php">Organisations</a>
     <a href="users.php">Users</a>
     <a href="contact.php">Contact Us</a>
