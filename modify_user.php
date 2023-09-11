@@ -39,6 +39,7 @@ if (!empty($_GET["id"]) && !empty($_GET["Action"])) {
     $stmt = $dbh->prepare($query);
     $stmt->execute();
     $row = $stmt->fetchObject();
+    echo 42344234242;
 
     $strAction = $_GET["Action"];
 } else {

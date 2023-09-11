@@ -24,7 +24,7 @@ if (!isset($_SESSION['user_id'])) {
 <div class="topnav">
     <a class="active" href="index.php">Home</a>
     <a href="projects.php">Projects</a>
-    <a href="clients.php">Clients</a>
+    <a href="clients.phpt">Clients</a>
     <a href="organisations.php">Organisations</a>
     <a href="users.php">Users</a>
     <a href="contact.php">Contact Us</a>
@@ -32,11 +32,10 @@ if (!isset($_SESSION['user_id'])) {
 <center><h3>Link Client to Message</h3></center>
 
 <?php
-    var_dump($_GET);
 if (!empty($_GET["id"]) && !empty($_GET["Action"])) {
     include("connection.php");
     global $dbh;
-    $query = "SELECT * FROM `contact` WHERE id =" . $_GET["id"];
+    $query = "SELECT * FROM `user` WHERE id =" . $_GET["id"];
     $stmt = $dbh->prepare($query);
     $stmt->execute();
     $row = $stmt->fetchObject();
@@ -57,7 +56,7 @@ case "Update":
         <p/>
         <table align="center" cellpadding="3">
             <tr/>
-            <td><b>Message ID</b></td>
+            <td><b>ID</b></td>
             <td><?php echo $row->id; ?></td>
             </tr>
             <tr>
@@ -70,7 +69,7 @@ case "Update":
         <table align="center">
             <tr>
                 <td><input type="submit" value="Update User"></td>
-                <td><input type="button" value="Return to List" OnClick="window.location='?'"></td>
+                <td><input type="button" value="Go back" OnClick="window.location='?'"></td>
             </tr>
         </table>
     </form>
@@ -85,6 +84,25 @@ case "ConfirmUpdate":
     echo 22221;
     header("Location: contact_form_fills.php"); // Go back to the home page (without any QueryString)
     break;
+    default:
+        ?>
+        <form method="get">
+            <table align="center" cellpadding="3">
+                <tr/>
+                <td><b>ID</b></td>
+                <td><input type="text" name="id" size="30"></td>
+                </tr>
+            </table>
+            <br/>
+            <table align="center">
+                <tr>
+                    <td><input type="submit" name="Action" value="Update"></td>
+                    <td><input type="submit" name="Action" value="Delete"></td>
+                </tr>
+            </table>
+        </form>
+        <?php
+        break;
     endswitch;
     if (isset($stmt)) $stmt->closeCursor();}
     ?>

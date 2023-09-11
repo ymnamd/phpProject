@@ -37,19 +37,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <form method="post">
-    <label for="username">Username</label>
+    <label for="username">Username: </label>
     <input type="text" id="username" name="username"/>
     <br>
-    <label for="password">Password</label>
+    <label for="password">Password: </label>
     <input type="password" id="password" name="password"/>
     <br>
     <br>
     <input type="submit" value="Login"/>
 </form>
 
-<p>
-    <a href="register.php">Or, register a new account</a>
-</p>
 </body>
 </html>
 

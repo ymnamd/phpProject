@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>POST - Form to SQL DELETE</title>
+    <title>Organisations Page</title>
     <style>
         table, th, td {
             border: black 1px solid;
@@ -37,7 +37,7 @@ if (empty($_GET["id"])) {
     $stmt = $dbh->prepare($query);
     $stmt->execute();
     ?>
-    <h1>Organisation</h1>
+    <h1>Organisations</h1>
     <a href="add_organisation.php">Add Organisation</a><br>
     <a href="modify_organisation.php">Modify an Organisation</a><br>
     <table>
