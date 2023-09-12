@@ -76,7 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo "<h1 style='color:red'>You must upload a text file or JPG image!</h1>";
         }
     } else {
-        // You don't really need this in your code. They're coming from https://www.php.net/manual/en/features.file-upload.errors.php
         $phpFileUploadErrors = array(
             0 => 'There is no error, the file uploaded with success',
             1 => 'The uploaded file exceeds the upload_max_filesize directive in php.ini',
