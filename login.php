@@ -19,7 +19,7 @@ if (isset($_SESSION['user_id']))
     <div class="container text-center">
 </head>
 <body class="authentication">
-<h1>Please login with your credentials</h1>
+<br><h1>Please login with your credentials</h1>
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($_POST['username']) && !empty($_POST['password'])) {

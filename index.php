@@ -16,7 +16,7 @@ global $dbh;
 <body>
 <?php
 if (!isset($_SESSION['user_id'])) {
-echo "<h1>Please Login or Register first!</h1>";
+echo "<br><h1>Please Login first!</h1>";
 echo "<a href='login.php'>Click here to login</a>";
 } else {?>
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
@@ -67,7 +67,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'logout') {
             session_destroy();
         }
     } else {
-        echo "<h1>Please Login or Register first!</h1>";
+        echo "<br><h1>Please Login first!</h1>";
         echo "<a href='login.php'>Click here to login</a>";
     }
 }}
