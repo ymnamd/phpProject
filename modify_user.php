@@ -1,5 +1,4 @@
 <?php
-//Buggy code, still works, but error messages can be annoying for this case only ;)
 error_reporting(0); //Hide all error messages
 ?>
 <!DOCTYPE html>
@@ -61,6 +60,9 @@ if (!empty($_GET["id"]) && !empty($_GET["Action"])) {
     $stmt = $dbh->prepare($query);
     $stmt->execute();
     $row = $stmt->fetchObject();
+    if($row==false){
+        echo "<a href='modify_user.php'>ID does not exist, click to go back</a>";
+    }
 
     $strAction = $_GET["Action"];
 } else {
@@ -100,7 +102,7 @@ case "Update":
         <table align="center">
             <tr>
                 <td><input type="submit" value="Update User"></td>
-                <td><input type="button" value="Return to List" OnClick="window.location='?'"></td>
+                <td><input type="button" value="Go back" OnClick="window.location='?'"></td>
             </tr>
         </table>
     </form>
@@ -108,12 +110,10 @@ case "Update":
     break;
 
 case "ConfirmUpdate":
-    echo 111111;
     $query = "UPDATE `user` SET `user_username`='$_POST[user_username]', `user_fullname`='$_POST[user_fullname]', 
                 `user_email`='$_POST[user_email]', `user_password`='$_POST[user_password]' WHERE `id` =" . $_GET["id"];
     $stmt = $dbh->prepare($query);
     $stmt->execute();
-    echo 22221;
     header("Location: users.php"); // Go back to the home page (without any QueryString)
     break;
 

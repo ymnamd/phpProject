@@ -59,6 +59,9 @@ if (!empty($_GET["id"]) && !empty($_GET["Action"])) {
     $stmt = $dbh->prepare($query);
     $stmt->execute();
     $row = $stmt->fetchObject();
+    if($row==false){
+        echo "<a href='modify_project.php'>ID does not exist, click to go back</a>";
+    }
 
     $strAction = $_GET["Action"];
 } else {
@@ -106,7 +109,7 @@ case "Update":
         <table align="center">
             <tr>
                 <td><input type="submit" value="Update Project"></td>
-                <td><input type="button" value="Return to List" OnClick="window.location='?'"></td>
+                <td><input type="button" value="Go back" OnClick="window.location='?'"></td>
             </tr>
         </table>
     </form>
@@ -114,13 +117,11 @@ case "Update":
     break;
 
 case "ConfirmUpdate":
-    echo 111111;
     $query = "UPDATE `project` SET `project_name`='$_POST[project_name]', `project_sem_year`='$_POST[project_sem_year]', 
                 `project_description`='$_POST[project_description]', `project_working`='$_POST[project_working]', 
                 `project_not_working`='$_POST[project_not_working]', `client_id`='$_POST[client_id]' WHERE `id` =" . $_GET["id"];
     $stmt = $dbh->prepare($query);
     $stmt->execute();
-    echo 22221;
     header("Location: projects.php"); // Go back to the home page (without any QueryString)
     break;
 

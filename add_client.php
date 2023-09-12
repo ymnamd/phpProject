@@ -79,7 +79,7 @@ if (empty($_POST["client_fname"]) || empty($_POST["client_surname"]) || empty($_
     } catch (PDOException $e) {
         // Handle the exception when execution is failed
         $err = $stmt->errorInfo();
-        echo "Error deleting record from database – contact System Administrator <br>";
+        echo "Error adding record to database – contact System Administrator <br>";
         echo "Error is: <b>" . $err[2] . "</b>";
     }
     ?><br/>

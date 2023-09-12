@@ -78,7 +78,7 @@ if (empty($_GET["id"])) {
                 <td><?php echo $row[2]; ?></td>
                 <td><?php echo $row[3]; ?></td>
                 <td><?php echo $row[4]; ?></td>
-                <td><a href="?id=<?php echo $row[0]; ?>">Delete</a></td>
+                <td><a href="?id=<?php echo $row[0]; ?>" class="btn btn-secondary enabled" tabindex="-1" role="button" aria-disabled="true">Delete</a></td>
                 <?php $raw = $row; ?>
             </tr>
         <?php endwhile; ?>

@@ -60,7 +60,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'logout') {
         $user_stmt = $dbh->prepare("SELECT * FROM `user` WHERE `id` = ?");
         if ($user_stmt->execute([$_SESSION['user_id']]) && $user_stmt->rowCount() == 1) {
             $user = $user_stmt->fetchObject();
-            echo "<h1>Hello " . $user->user_fullname . "!</h1>";
+            echo "<h2>Hello " . $user->user_fullname . "!</h2>";
             echo "<a href='?action=logout'>Click here to logout</a>";
         } else {
             echo "<h1>Your account does not exist!</h1>";

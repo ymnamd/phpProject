@@ -1,5 +1,4 @@
 <?php
-//Buggy code, still works, but error messages can be annoying for this case only ;)
 error_reporting(0); //Hide all error messages
 ?>
 <!DOCTYPE html>
@@ -62,6 +61,9 @@ if (!empty($_GET["id"]) && !empty($_GET["Action"])) {
     $stmt = $dbh->prepare($query);
     $stmt->execute();
     $row = $stmt->fetchObject();
+    if($row==false){
+        echo "<a href='modify_organisation.php'>ID does not exist, click to go back</a>";
+    }
 
     $strAction = $_GET["Action"];
 } else {
@@ -108,7 +110,7 @@ case "Update":
         <table align="center">
             <tr>
                 <td><input type="submit" value="Update Organisation"></td>
-                <td><input type="button" value="Return to List" OnClick="window.location='?'"></td>
+                <td><input type="button" value="Go back" OnClick="window.location='?'"></td>
             </tr>
         </table>
     </form>

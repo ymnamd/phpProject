@@ -1,5 +1,4 @@
 <?php
-//Buggy code, still works, but error messages can be annoying for this case only ;)
 error_reporting(0); //Hide all error messages
 ?>
 <!DOCTYPE html>
@@ -61,6 +60,9 @@ if (!empty($_GET["id"]) && !empty($_GET["Action"])) {
     $stmt = $dbh->prepare($query);
     $stmt->execute();
     $row = $stmt->fetchObject();
+    if($row==false){
+        echo "<a href='link_client_contact_form_fills.php'>ID does not exist, click to go back</a>";
+    }
 
     $strAction = $_GET["Action"];
 } else {
@@ -75,11 +77,11 @@ case "Update":
         <p/>
         <table align="center" cellpadding="3">
             <tr/>
-            <td><b>ID</b></td>
+            <td><b>Message ID</b></td>
             <td><?php echo $row->id; ?></td>
             </tr>
             <tr>
-                <td><b>Client: </b></td>
+                <td><b>Client ID: </b></td>
                 <td><input type="text" name="client_id" size="30" value="<?php echo $row->client_id; ?>"></td>
             </tr>
 
@@ -108,7 +110,7 @@ case "ConfirmUpdate":
         <form method="get">
             <table align="center" cellpadding="3">
                 <tr/>
-                <td><b>ID</b></td>
+                <td><b>Message ID: </b></td>
                 <td><input type="text" name="id" size="30"></td>
                 </tr>
             </table>

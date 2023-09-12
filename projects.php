@@ -77,7 +77,7 @@ if (empty($_GET["id"])) {
         <?php while ($row = $stmt->fetchObject()): ?>
             <tr>
                 <?php echo '<td><a href="project_details.php?project='.$row->id.'">'.$row->project_name.'</a></td>';?>
-                <td><a href="?id=<?php echo $row->id; ?>">Delete</a></td>
+                <td><a href="?id=<?php echo $row->id; ?>" class="btn btn-secondary enabled" tabindex="-1" role="button" aria-disabled="true">Delete</a></td>
             </tr>
         <?php endwhile; ?>
     </table>

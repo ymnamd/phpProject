@@ -1,5 +1,4 @@
 <?php
-//Buggy code, still works, but error messages can be annoying for this case only ;)
 error_reporting(0); //Hide all error messages
 ?>
 <!DOCTYPE html>
@@ -59,9 +58,13 @@ if (!empty($_GET["id"]) && !empty($_GET["Action"])) {
     include("connection.php");
     global $dbh;
     $query = "SELECT * FROM `client` WHERE id =" . $_GET["id"];
+//    if(row$query )
     $stmt = $dbh->prepare($query);
     $stmt->execute();
     $row = $stmt->fetchObject();
+    if($row==false){
+        echo "<a href='modify_client.php'>ID does not exist, click to go back</a>";
+    }
 
     $strAction = $_GET["Action"];
 } else {
@@ -70,6 +73,7 @@ if (!empty($_GET["id"]) && !empty($_GET["Action"])) {
 
 switch ($strAction):
 case "Update":
+    if($row->id)
     ?>
     <form method="post" action="?id=<?php echo $_GET["id"]; ?>&Action=ConfirmUpdate">
         <center>Client details amendment<br/></center>
@@ -112,7 +116,7 @@ case "Update":
         <table align="center">
             <tr>
                 <td><input type="submit" value="Update Client"></td>
-                <td><input type="button" value="Return to List" OnClick="window.location='?'"></td>
+                <td><input type="button" value="Go back" OnClick="window.location='?'"></td>
             </tr>
         </table>
     </form>
@@ -120,14 +124,12 @@ case "Update":
     break;
 
 case "ConfirmUpdate":
-    echo 111111;
     $query = "UPDATE `client` SET `client_fname`='$_POST[client_fname]', `client_surname`='$_POST[client_surname]', 
                 `client_email`='$_POST[client_email]', `client_address`='$_POST[client_address]', 
                 `client_phone`='$_POST[client_phone]', `client_suburb`='$_POST[client_suburb]', `client_recruit_channel`='$_POST[client_recruit_channel]'
                       WHERE `id` =" . $_GET["id"];
     $stmt = $dbh->prepare($query);
     $stmt->execute();
-    echo 22221;
     header("Location: clients.php"); // Go back to the home page (without any QueryString)
     break;
 

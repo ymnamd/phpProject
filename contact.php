@@ -76,7 +76,19 @@ if (empty($_POST["contact_name"]) || empty($_POST["contact_email"]) || empty($_P
     $query = "INSERT INTO `contact` (`contact_name`, `contact_email`, `contact_phone`, `contact_message`, `contact_replied`) 
                 VALUES ('$_POST[contact_name]', '$_POST[contact_email]', '$_POST[contact_phone]', '$_POST[contact_message]', 'No')";
     $stmt = $dbh->prepare($query);
-    $stmt->execute();
+    try {
+        // Execute the query
+        $stmt->execute();
+
+        // If there's no error, the program should continue to work
+        echo "<h2>Sent!</h2>";
+        echo "<a href='contact.php'>Go back to contact us page</a>";
+    } catch (PDOException $e) {
+        // Handle the exception when execution is failed
+        $err = $stmt->errorInfo();
+        echo "Error sending email – contact System Administrator <br>";
+        echo "Error is: <b>" . $err[2] . "</b>";
+    }
     ?><br/>
 <?php endif; ?>
 </body>

@@ -3,9 +3,9 @@
 <head>
     <title>Contact Form Fills</title>
     <style>
-        table, th, td {
-            border: black 1px solid;
-        }
+        /*table, th, td {*/
+        /*    border: black 1px solid;*/
+        /*}*/
     </style>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
@@ -60,8 +60,8 @@ if (!isset($_SESSION['user_id'])) {
         $stmt->execute();
         ?>
         <h1>Contact Form Fills</h1>
-        <a href="link_client_contact_form_fills.php">Link a client</a><br>
-        <table>
+        <a href="link_client_contact_form_fills.php" class="btn btn-primary enabled" tabindex="-1" role="button" aria-disabled="true">Link a client</a>
+        <table class="table table-striped">
             <tr>
                 <th>ID</th>
                 <th>Contact Name</th>
@@ -70,6 +70,7 @@ if (!isset($_SESSION['user_id'])) {
                 <th>Message</th>
                 <th>Replied</th>
                 <th>Client ID</th>
+                <th>Action</th>
             </tr>
             <?php while ($row = $stmt->fetch()): ?>
                 <tr>
@@ -80,7 +81,7 @@ if (!isset($_SESSION['user_id'])) {
                     <td><?php echo $row[4]; ?></td>
                     <td><?php echo $row[5]; ?></td>
                     <td><?php echo $row[6]; ?></td>
-                    <td><a href="?id=<?php echo $row[0]; ?>">Delete</a></td>
+                    <td><a href="?id=<?php echo $row[0]; ?>" class="btn btn-secondary enabled" tabindex="-1" role="button" aria-disabled="true">Delete</a></td>
                     <?php $raw = $row; ?>
                 </tr>
             <?php endwhile; ?>
