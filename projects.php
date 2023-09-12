@@ -74,14 +74,19 @@ if (empty($_GET["id"])) {
             <th>Project</th>
             <th>Action</th>
         </tr>
-        <?php while ($row = $stmt->fetchObject()): ?>
+
+        <?php
+        if ($stmt->rowCount()==0) {
+            echo "<br><h3>No projects found</h3>";
+        } else {
+        while ($row = $stmt->fetchObject()): ?>
             <tr>
                 <?php echo '<td><a href="project_details.php?project='.$row->id.'">'.$row->project_name.'</a></td>';?>
                 <td><a href="?id=<?php echo $row->id; ?>" class="btn btn-secondary enabled" tabindex="-1" role="button" aria-disabled="true">Delete</a></td>
             </tr>
-        <?php endwhile; ?>
+        <?php endwhile;?>
     </table>
-<?php } else {
+<?php }} else {
     // When actually deleting record with primary key
     $query = "DELETE FROM `project` WHERE `id` = :id";
     $stmt = $dbh->prepare($query);

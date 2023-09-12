@@ -117,12 +117,17 @@ case "Update":
     break;
 
 case "ConfirmUpdate":
+    $stmtClient = $dbh->prepare("SELECT * FROM clients WHERE client_id = $_POST[client_id]");
+    if ($stmtClient->rowCount()==0) {
+        echo "Client does not exist, ";?>
+        <a href="modify_project.php">click to go back</a><?php
+    } else {
     $query = "UPDATE `project` SET `project_name`='$_POST[project_name]', `project_sem_year`='$_POST[project_sem_year]', 
                 `project_description`='$_POST[project_description]', `project_working`='$_POST[project_working]', 
                 `project_not_working`='$_POST[project_not_working]', `client_id`='$_POST[client_id]' WHERE `id` =" . $_GET["id"];
     $stmt = $dbh->prepare($query);
     $stmt->execute();
-    header("Location: projects.php"); // Go back to the home page (without any QueryString)
+    header("Location: projects.php");} // Go back to the home page (without any QueryString)
     break;
 
 case "Delete":

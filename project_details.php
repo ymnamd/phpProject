@@ -26,13 +26,12 @@ if (!isset($_SESSION['user_id'])) {
 if (isset($_GET['project'])) {
     $project = $_GET['project'];
 };
-var_dump($project);
 $stmt = $dbh->prepare("SELECT * FROM `project` WHERE `id` = $project");
 $stmt->execute();
 ?>
 <body>
-<h1>Projects Details</h1>
-<table>
+<h1>Project Details</h1>
+<table class="table table-striped">
     <tr>
         <th>ID</th>
         <th>Project Name</th>

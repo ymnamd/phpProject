@@ -98,12 +98,15 @@ case "Update":
     break;
 
 case "ConfirmUpdate":
-    echo 111111;
+    $stmtClient = $dbh->prepare("SELECT * FROM clients WHERE client_id = $_POST[client_id]");
+    if ($stmtClient->rowCount()==0) {
+        echo "Client does not exist, ";?>
+        <a href="link_client_contact_form_fills.php">click to go back</a><?php
+    } else {
     $query = "UPDATE `contact` SET `client_id`='$_POST[client_id]' WHERE `id` =" . $_GET["id"];
     $stmt = $dbh->prepare($query);
     $stmt->execute();
-    echo 22221;
-    header("Location: contact_form_fills.php"); // Go back to the home page (without any QueryString)
+    header("Location: contact_form_fills.php");} // Go back to the home page (without any QueryString)
     break;
     default:
         ?>
